@@ -1,5 +1,9 @@
 @import '../../global.scss';
 
+.ReactModal__Overlay {
+    z-index: 2;
+}
+
 .modal {
     color: white;
     font-weight: 700;

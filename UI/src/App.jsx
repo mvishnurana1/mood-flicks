@@ -74,14 +74,17 @@ function App() {
     }));
 
     return <div className="discovery">
-        <header className="masthead"><span className="wordmark">MoodFlicks</span>
-            {seen.length > 0 && <div ref={historyArea}>
-                <button ref={historyToggle} className="text-action" aria-expanded={historyOpen}
-                    onClick={() => setHistoryOpen(open => !open)}>Recently viewed ({seen.length})</button>
-                {historyOpen && <div className="visited-movies-container">
-                    <ConciseFilmList onOpenFilm={openHistoryFilm} />
+        <header className="masthead">
+            <div className="masthead-inner">
+                <span className="wordmark">MoodFlicks</span>
+                {seen.length > 0 && <div ref={historyArea}>
+                    <button ref={historyToggle} className="text-action" aria-expanded={historyOpen}
+                        onClick={() => setHistoryOpen(open => !open)}>Recently viewed ({seen.length})</button>
+                    {historyOpen && <div className="visited-movies-container">
+                        <ConciseFilmList onOpenFilm={openHistoryFilm} />
+                    </div>}
                 </div>}
-            </div>}
+            </div>
         </header>
         {screen === 'home' && <HomePage onStart={() => setScreen('mood')} />}
         {screen === 'mood' && <ListingQuestion title="What mood are you in?" step={1} compactChoices
