@@ -4,7 +4,7 @@ MoodFlicks recommends movies by mood, genre, and era. The React UI calls an Expr
 
 ## Deploy on Ubuntu 24.04 LTS
 
-The nginx config uses `movies.vishnurana.app`. Update its `server_name` and the commands below if you choose a different hostname.
+The nginx config uses `mood-flicks.vishnurana.online`. Update its `server_name` and the commands below if you choose a different hostname.
 
 ### 1. Prepare the VPS
 
@@ -58,16 +58,16 @@ sudo nginx -t && sudo systemctl reload nginx
 Test nginx and TMDB on the server before changing any DNS records.
 
 ```bash
-curl -fsS -o /dev/null -H 'Host: movies.vishnurana.app' http://127.0.0.1/
-curl -fsS -H 'Host: movies.vishnurana.app' http://127.0.0.1/API/top-rated
-curl -fsS -H 'Host: movies.vishnurana.app' \
+curl -fsS -o /dev/null -H 'Host: mood-flicks.vishnurana.online' http://127.0.0.1/
+curl -fsS -H 'Host: mood-flicks.vishnurana.online' http://127.0.0.1/API/top-rated
+curl -fsS -H 'Host: mood-flicks.vishnurana.online' \
   'http://127.0.0.1/API/recommendations?releaseDateGte=1970-01-01&releaseDateLte=1989-12-31&genre_code=80'
 ```
 
 Set the hostname's DNS A record to the new VPS IPv4 address. If it has an AAAA record, update it to the VPS IPv6 address or remove it if the VPS has no IPv6. Once DNS resolves to the VPS, issue the certificate and check renewal.
 
 ```bash
-sudo certbot --nginx -d movies.vishnurana.app
+sudo certbot --nginx -d mood-flicks.vishnurana.online
 sudo certbot renew --dry-run
 ```
 
